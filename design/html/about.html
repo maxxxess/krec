@@ -1,0 +1,297 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KREC — About Us</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0A58CA',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#D9E2FF',
+        'on-primary-container': '#001945',
+        'royal-blue': '#1D4ED8',
+        'on-royal-blue': '#FFFFFF',
+        'sky-cyan': '#0EA5E9',
+        'on-sky-cyan': '#0F172A',
+        'ice-blue': '#E0F2FE',
+        'sky-mist': '#BAE6FD',
+        'surface': '#FFFFFF',
+        'surface-soft': '#F8FAFC',
+        'surface-frosted': '#F1F5F9',
+        'on-surface': '#0F172A',
+        'on-surface-variant': '#1E293B',
+        'muted': '#565E74',
+        'outline': '#CBD5E1',
+        'outline-variant': '#E2E8F0',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Afacad Flux"', 'sans-serif'],
+        'headline': ['"Afacad Flux"', 'sans-serif'],
+        'title': ['"Afacad Flux"', 'sans-serif'],
+        'body': ['"Radio Canada Big"', 'sans-serif'],
+        'label': ['"Radio Canada Big"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '280ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@400..700&amp;family=Radio+Canada+Big:wght@400..700&amp;family=Red+Hat+Mono:wght@400..600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .krec-canvas-bg {
+      background-color: #FFFFFF;
+      background-image:
+        radial-gradient(ellipse 75% 50% at 15% 18%, rgba(224, 242, 254, 0.95) 0%, transparent 65%),
+        radial-gradient(ellipse 65% 55% at 88% 72%, rgba(186, 230, 253, 0.85) 0%, transparent 60%),
+        radial-gradient(ellipse 80% 40% at 50% 92%, rgba(224, 242, 254, 0.75) 0%, transparent 65%);
+    }
+    .krec-glass {
+      background: rgba(255, 255, 255, 0.48);
+      backdrop-filter: blur(36px) saturate(150%);
+      -webkit-backdrop-filter: blur(36px) saturate(150%);
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 16px 40px -8px rgba(15, 23, 42, 0.14), inset 0 1.5px 0 rgba(255, 255, 255, 0.95);
+    }
+    .krec-glass-pill {
+      background: rgba(241, 245, 249, 0.35);
+      backdrop-filter: blur(36px) saturate(150%);
+      -webkit-backdrop-filter: blur(36px) saturate(150%);
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 12px 28px -6px rgba(15, 23, 42, 0.12), inset 0 1.5px 0 rgba(255, 255, 255, 0.95);
+    }
+    .krec-glass-badge {
+      background: rgba(255, 255, 255, 0.58);
+      backdrop-filter: blur(36px);
+      -webkit-backdrop-filter: blur(36px);
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 6px 16px -4px rgba(15, 23, 42, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] krec-canvas-bg relative overflow-x-hidden flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Floating Frosted Glass Navbar (Identical Shell) -->
+    <header class="relative z-20 w-full max-w-7xl mx-auto px-page-margin pt-gutter-lg">
+      <div class="krec-glass rounded-full px-gutter-lg py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-md">
+        <a href="../home-page/HomePage.html" class="flex items-center gap-gutter-sm shrink-0">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDa8G0ploSKDVWxafxKHr8zXkil7ZaavT8fF1meAoJ7zVoI1W_RQoB44o08ccCIszEveHfmcShMMY1arbAxw-gYLtToigfCWwZ_icYRyBsu1vJBE0BUBjBzpTmyUalmUqXJ3F3ytfHuxr-nI-BcxbeYyR5DuoNiC_PpABEFCygIw8NsKphaaXcc2itaYWMf1xa29rzksknLOP_wCZ0NAobtrifwDmy-5SyOVDLMRUS6yClwe6Og4n9zIDI" alt="Korea Residency and Education Center Official Logo" class="w-10 h-10 rounded-full object-cover border border-outline-variant">
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-on-surface leading-none" data-design-text-token="title-md">KREC</span>
+            <span class="font-label text-label-sm text-on-surface-variant leading-none" data-design-text-token="label-sm">Residency &amp; Education</span>
+          </div>
+        </a>
+
+        <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-gutter-lg">
+          <a href="../home-page/HomePage.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change" data-design-text-token="label-lg">Home</a>
+          <a href="../our-courses/OurCourses.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change" data-design-text-token="label-lg">Our Courses</a>
+          <a href="../our-courses/OurCourses.html#visa-pathways" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change" data-design-text-token="label-lg">Visa &amp; Study</a>
+          <a href="../about-us/AboutUs.html" class="font-label text-label-lg text-primary border-b-2 border-primary pb-0.5" data-design-text-token="label-lg">About Us</a>
+          <a href="#portal" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change" data-design-text-token="label-lg">Student Portal</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <form data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" class="krec-glass-pill hidden md:flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-full w-64 focus-within:ring-2 focus-within:ring-primary">
+            <span class="material-symbols-outlined text-body-lg text-on-surface-variant" aria-hidden="true">search</span>
+            <input id="about-search" type="search" aria-label="Search courses, visa status, AI assistance" placeholder="Search courses, visa status..." class="w-full bg-transparent border-0 p-0 font-body text-body-md text-on-surface placeholder:text-muted focus:ring-0">
+            <button type="submit" aria-label="Filter search" class="inline-flex items-center justify-center w-7 h-7 rounded-full text-primary hover:bg-ice-blue transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">tune</span>
+            </button>
+          </form>
+
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="krec-glass inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full text-on-surface font-label text-label-lg hover:bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-transform duration-state-change">
+            <span data-design-text-token="label-lg">Access Portal</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="relative z-10 flex-1 w-full max-w-7xl mx-auto px-page-margin py-gutter-xl flex flex-col gap-section">
+
+      <!-- Mission Hero Split -->
+      <section aria-label="About KREC Mission" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+        <div class="lg:col-span-6 krec-glass rounded-xl p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-md items-start">
+            <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="krec-glass-badge inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full text-primary font-label text-label-sm">
+              <span class="material-symbols-outlined text-body-md text-sky-cyan" aria-hidden="true">public</span>
+              <span data-design-text-token="label-sm">BRAND IDENTITY &amp; VISION</span>
+            </span>
+
+            <h1 class="font-display text-display-lg-mobile lg:text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">
+              Bridging Bangladesh &amp; South Korea Through AI, ICT &amp; Higher Education
+            </h1>
+
+            <p class="font-body text-body-lg text-on-surface-variant text-pretty max-w-prose" data-design-text-token="body-lg">
+              Korea Residency and Education Center (KREC) is a leading Bangladeshi education and technology institution guiding learners from school level to international university admission—combining modern AI &amp; ICT skill development with trusted South Korean D-2 and D-4 student visa consultancy.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-gutter-md">
+            <a href="../our-courses/OurCourses.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-primary text-on-primary font-label text-label-lg shadow-sm hover:bg-royal-blue transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Explore Courses</span>
+            </a>
+            <a href="#contact" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="krec-glass inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full text-on-surface font-label text-label-lg hover:bg-surface transition-transform duration-state-change">
+              <span data-design-text-token="label-lg">Visit Dhaka Office</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 krec-glass rounded-xl p-gutter-md flex flex-col justify-between">
+          <div class="relative w-full h-full min-h-80 rounded-lg overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAUJ8MJ2t86uycC-G_cuUMWNE6eT31VU1L8x-vbfGrPjQNCtsmI_lIMVjSfYlasxFL1QkmGkHoCOuoYJ_X4uIV4iRPwz_oUUeSGRbr15JZLpVCywVlMIhpN_JwwxacrVJfo5MxwSyuLmIE1hMNeu5zl9yDn19GA6n0ipA2LrdkoCDp2rrolRSrDD4vK3jGH-qViO3iiRVg6q2Epo6eOprnc0phKEpdTwKrbI2jtyaF44cqLW6gVIrVBJGbT" alt="Modern South Korean university campus in Seoul with international students" class="w-full h-full object-cover">
+          </div>
+          <div class="mt-gutter-md flex items-center justify-between gap-gutter-md px-gutter-xs">
+            <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Partner University Campuses in Seoul &amp; Busan</span>
+            <span class="font-mono text-mono-md text-primary tabular-nums" data-design-text-token="mono-md">D-2 · D-4 PATHWAYS</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Impact Metrics Row -->
+      <section aria-label="KREC Impact" class="grid grid-cols-2 lg:grid-cols-4 gap-gutter-lg">
+        <div class="krec-glass rounded-xl p-gutter-lg flex flex-col gap-gutter-xs">
+          <span class="font-display text-headline-lg text-primary tabular-nums" data-design-text-token="headline-lg">98%</span>
+          <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Visa Approval Rate</span>
+          <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Verified D-2 &amp; D-4 student outcomes</span>
+        </div>
+        <div class="krec-glass rounded-xl p-gutter-lg flex flex-col gap-gutter-xs">
+          <span class="font-display text-headline-lg text-primary tabular-nums" data-design-text-token="headline-lg">1,200+</span>
+          <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Students Enrolled</span>
+          <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Across AI, ICT &amp; Korean cohorts</span>
+        </div>
+        <div class="krec-glass rounded-xl p-gutter-lg flex flex-col gap-gutter-xs">
+          <span class="font-display text-headline-lg text-primary tabular-nums" data-design-text-token="headline-lg">18+</span>
+          <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Partner Universities</span>
+          <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Direct admission &amp; scholarship links</span>
+        </div>
+        <div class="krec-glass rounded-xl p-gutter-lg flex flex-col gap-gutter-xs">
+          <span class="font-display text-headline-lg text-primary tabular-nums" data-design-text-token="headline-lg">24/7</span>
+          <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">AI &amp; Advisor Support</span>
+          <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Continuous portal &amp; hotline guidance</span>
+        </div>
+      </section>
+
+      <!-- Cultural & Academic Interface + Contact Card -->
+      <section aria-label="Campus and Contact" id="contact" class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg items-stretch">
+        <article class="krec-glass rounded-xl p-gutter-xl flex flex-col justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="w-11 h-11 rounded-md bg-ice-blue flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-lg text-primary" aria-hidden="true">handshake</span>
+            </div>
+            <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Bangladesh–Korea Cultural Interface</h2>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Our classrooms pair Bangladeshi learners with Korean mentors and modern university standards—ensuring every student masters both technical AI/ICT skills and Korean cultural fluency before departure.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+            <span class="krec-glass-badge px-gutter-sm py-gutter-xs rounded-full font-label text-label-sm text-primary" data-design-text-token="label-sm">#StudyInKorea</span>
+            <span class="krec-glass-badge px-gutter-sm py-gutter-xs rounded-full font-label text-label-sm text-primary" data-design-text-token="label-sm">#AIandICT</span>
+            <span class="krec-glass-badge px-gutter-sm py-gutter-xs rounded-full font-label text-label-sm text-primary" data-design-text-token="label-sm">#KoreanLanguage</span>
+          </div>
+        </article>
+
+        <article class="krec-glass rounded-xl p-gutter-xl flex flex-col justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="w-11 h-11 rounded-md bg-ice-blue flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-lg text-primary" aria-hidden="true">location_on</span>
+            </div>
+            <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Official Dhaka Center &amp; Hotline</h2>
+            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+              247 Senpara Parbata (Adarsha School Gate No.2), Mirpur 10, Dhaka 1216
+            </p>
+            <p class="font-mono text-mono-md text-primary tabular-nums" data-design-text-token="mono-md">
+              Hotline &amp; WhatsApp: 01330009565
+            </p>
+          </div>
+          <div class="flex items-center gap-gutter-md pt-gutter-sm border-t border-outline-variant">
+            <a href="tel:01330009565" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-primary text-on-primary font-label text-label-lg shadow-sm hover:bg-royal-blue transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">call</span>
+              <span data-design-text-token="label-lg">Call 01330009565</span>
+            </a>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <!-- Footer (Identical Shell) -->
+    <footer class="relative z-10 w-full max-w-7xl mx-auto px-page-margin pb-gutter-lg">
+      <div class="krec-glass rounded-xl px-gutter-lg py-gutter-md flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDa8G0ploSKDVWxafxKHr8zXkil7ZaavT8fF1meAoJ7zVoI1W_RQoB44o08ccCIszEveHfmcShMMY1arbAxw-gYLtToigfCWwZ_icYRyBsu1vJBE0BUBjBzpTmyUalmUqXJ3F3ytfHuxr-nI-BcxbeYyR5DuoNiC_PpABEFCygIw8NsKphaaXcc2itaYWMf1xa29rzksknLOP_wCZ0NAobtrifwDmy-5SyOVDLMRUS6yClwe6Og4n9zIDI" alt="KREC" class="w-8 h-8 rounded-full object-cover border border-outline-variant">
+          <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Korea Residency and Education Center (KREC)</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-gutter-lg text-on-surface-variant">
+          <span class="font-mono text-mono-md text-primary tabular-nums" data-design-text-token="mono-md">Hotline &amp; WhatsApp: 01330009565</span>
+          <span class="font-body text-body-md" data-design-text-token="body-md">247 Senpara Parbata (Adarsha School Gate No.2), Mirpur 10, Dhaka 1216</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+
+</body></html>

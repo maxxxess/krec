@@ -1,0 +1,401 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KREC — Our Courses</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0A58CA',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#D9E2FF',
+        'on-primary-container': '#001945',
+        'royal-blue': '#1D4ED8',
+        'on-royal-blue': '#FFFFFF',
+        'sky-cyan': '#0EA5E9',
+        'on-sky-cyan': '#0F172A',
+        'ice-blue': '#E0F2FE',
+        'sky-mist': '#BAE6FD',
+        'surface': '#FFFFFF',
+        'surface-soft': '#F8FAFC',
+        'surface-frosted': '#F1F5F9',
+        'on-surface': '#0F172A',
+        'on-surface-variant': '#1E293B',
+        'muted': '#565E74',
+        'outline': '#CBD5E1',
+        'outline-variant': '#E2E8F0',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Afacad Flux"', 'sans-serif'],
+        'headline': ['"Afacad Flux"', 'sans-serif'],
+        'title': ['"Afacad Flux"', 'sans-serif'],
+        'body': ['"Radio Canada Big"', 'sans-serif'],
+        'label': ['"Radio Canada Big"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '280ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@400..700&amp;family=Radio+Canada+Big:wght@400..700&amp;family=Red+Hat+Mono:wght@400..600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .krec-canvas-bg {
+      background-color: #FFFFFF;
+      background-image:
+        radial-gradient(ellipse 75% 50% at 15% 18%, rgba(224, 242, 254, 0.95) 0%, transparent 65%),
+        radial-gradient(ellipse 65% 55% at 88% 72%, rgba(186, 230, 253, 0.85) 0%, transparent 60%),
+        radial-gradient(ellipse 80% 40% at 50% 92%, rgba(224, 242, 254, 0.75) 0%, transparent 65%);
+    }
+    .krec-glass {
+      background: rgba(255, 255, 255, 0.48);
+      backdrop-filter: blur(36px) saturate(150%);
+      -webkit-backdrop-filter: blur(36px) saturate(150%);
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 16px 40px -8px rgba(15, 23, 42, 0.14), inset 0 1.5px 0 rgba(255, 255, 255, 0.95);
+    }
+    .krec-glass-pill {
+      background: rgba(241, 245, 249, 0.35);
+      backdrop-filter: blur(36px) saturate(150%);
+      -webkit-backdrop-filter: blur(36px) saturate(150%);
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 12px 28px -6px rgba(15, 23, 42, 0.12), inset 0 1.5px 0 rgba(255, 255, 255, 0.95);
+    }
+    .krec-glass-badge {
+      background: rgba(255, 255, 255, 0.58);
+      backdrop-filter: blur(36px);
+      -webkit-backdrop-filter: blur(36px);
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 6px 16px -4px rgba(15, 23, 42, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] krec-canvas-bg relative overflow-x-hidden flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Floating Frosted Glass Navbar (Identical Shell) -->
+    <header class="relative z-20 w-full max-w-7xl mx-auto px-page-margin pt-gutter-lg">
+      <div class="krec-glass rounded-full px-gutter-lg py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-md">
+        <a href="../home-page/HomePage.html" class="flex items-center gap-gutter-sm shrink-0">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDa8G0ploSKDVWxafxKHr8zXkil7ZaavT8fF1meAoJ7zVoI1W_RQoB44o08ccCIszEveHfmcShMMY1arbAxw-gYLtToigfCWwZ_icYRyBsu1vJBE0BUBjBzpTmyUalmUqXJ3F3ytfHuxr-nI-BcxbeYyR5DuoNiC_PpABEFCygIw8NsKphaaXcc2itaYWMf1xa29rzksknLOP_wCZ0NAobtrifwDmy-5SyOVDLMRUS6yClwe6Og4n9zIDI" alt="Korea Residency and Education Center Official Logo" class="w-10 h-10 rounded-full object-cover border border-outline-variant">
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-on-surface leading-none" data-design-text-token="title-md">KREC</span>
+            <span class="font-label text-label-sm text-on-surface-variant leading-none" data-design-text-token="label-sm">Residency &amp; Education</span>
+          </div>
+        </a>
+
+        <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-gutter-lg">
+          <a href="../home-page/HomePage.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change" data-design-text-token="label-lg">Home</a>
+          <a href="../our-courses/OurCourses.html" class="font-label text-label-lg text-primary border-b-2 border-primary pb-0.5" data-design-text-token="label-lg">Our Courses</a>
+          <a href="#visa-pathways" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change" data-design-text-token="label-lg">Visa &amp; Study</a>
+          <a href="../about-us/AboutUs.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change" data-design-text-token="label-lg">About Us</a>
+          <a href="#portal" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change" data-design-text-token="label-lg">Student Portal</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <form data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" class="krec-glass-pill hidden md:flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-full w-64 focus-within:ring-2 focus-within:ring-primary">
+            <span class="material-symbols-outlined text-body-lg text-on-surface-variant" aria-hidden="true">search</span>
+            <input id="course-search" type="search" aria-label="Search courses, visa status, AI assistance" placeholder="Search courses, visa status..." class="w-full bg-transparent border-0 p-0 font-body text-body-md text-on-surface placeholder:text-muted focus:ring-0">
+            <button type="submit" aria-label="Filter search" class="inline-flex items-center justify-center w-7 h-7 rounded-full text-primary hover:bg-ice-blue transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">tune</span>
+            </button>
+          </form>
+
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="krec-glass inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full text-on-surface font-label text-label-lg hover:bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-transform duration-state-change">
+            <span data-design-text-token="label-lg">Access Portal</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="relative z-10 flex-1 w-full max-w-7xl mx-auto px-page-margin py-gutter-xl flex flex-col gap-section">
+
+      <!-- Page Header & Filter Bar -->
+      <section aria-label="Course Catalog Header" class="krec-glass rounded-xl p-gutter-xl flex flex-col gap-gutter-lg">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-sm">
+            <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="krec-glass-badge self-start inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full text-primary font-label text-label-sm">
+              <span class="material-symbols-outlined text-body-md text-sky-cyan" aria-hidden="true">school</span>
+              <span data-design-text-token="label-sm">ACADEMIC &amp; SKILL TRACKS</span>
+            </span>
+            <h1 class="font-display text-display-lg-mobile lg:text-headline-lg text-on-surface" data-design-text-token="headline-lg">Our Courses &amp; Visa Pathways</h1>
+            <p class="font-body text-body-lg text-on-surface-variant max-w-prose" data-design-text-token="body-lg">
+              Structured online and offline cohorts in Dhaka designed for school-to-university AI &amp; ICT mastery, Korean language proficiency, and D-2 / D-4 student visas.
+            </p>
+          </div>
+          <div class="flex items-center gap-gutter-sm shrink-0">
+            <span class="font-mono text-mono-md text-primary tabular-nums" data-design-text-token="mono-md">6 ACTIVE PROGRAMS</span>
+          </div>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div role="tablist" aria-label="Course Categories" class="flex flex-wrap items-center gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+          <button type="button" data-filter="all" class="filter-btn px-gutter-md py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">All Programs</span>
+          </button>
+          <button type="button" data-filter="ai-ict" class="filter-btn krec-glass-pill px-gutter-md py-gutter-xs rounded-full text-on-surface font-label text-label-lg hover:bg-surface transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">AI &amp; ICT</span>
+          </button>
+          <button type="button" data-filter="language" class="filter-btn krec-glass-pill px-gutter-md py-gutter-xs rounded-full text-on-surface font-label text-label-lg hover:bg-surface transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Korean Language</span>
+          </button>
+          <button type="button" data-filter="career" class="filter-btn krec-glass-pill px-gutter-md py-gutter-xs rounded-full text-on-surface font-label text-label-lg hover:bg-surface transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Core Skill &amp; Earning</span>
+          </button>
+          <button type="button" data-filter="visa" class="filter-btn krec-glass-pill px-gutter-md py-gutter-xs rounded-full text-on-surface font-label text-label-lg hover:bg-surface transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Visa Prep</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Course Grid -->
+      <section aria-label="Course List" id="visa-pathways" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+        <!-- Course 1 -->
+        <article data-category="ai-ict" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="course-card krec-glass rounded-xl p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+          <div class="flex flex-col gap-gutter-md">
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <div class="w-11 h-11 rounded-md bg-ice-blue flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-lg text-primary" aria-hidden="true">psychology</span>
+              </div>
+              <span class="krec-glass-badge px-gutter-sm py-gutter-xs rounded-full font-label text-label-sm text-primary" data-design-text-token="label-sm">Batch 14 Open</span>
+            </header>
+            <div>
+              <h2 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">ICT Learing With AI Mentor</h2>
+              <p class="font-body text-body-md text-on-surface-variant mt-gutter-xs" data-design-text-token="body-md">
+                Hands-on Python, Machine Learning, Cloud fundamentals, and applied AI project labs for university and industry readiness.
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-gutter-md font-mono text-mono-md text-on-surface-variant tabular-nums">
+              <span data-design-text-token="mono-md">16 Weeks</span>
+              <span aria-hidden="true">·</span>
+              <span data-design-text-token="mono-md">Online / Offline</span>
+            </div>
+          </div>
+          <footer class="flex items-center justify-between gap-gutter-md pt-gutter-sm border-t border-outline-variant">
+            <a href="#enroll" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-primary hover:text-royal-blue">
+              <span data-design-text-token="label-lg">Enroll Online</span>
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">arrow_forward</span>
+            </a>
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">D-2 / D-4 Eligible</span>
+          </footer>
+        </article>
+
+        <!-- Course 2 -->
+        
+
+        <!-- Course 3 -->
+        <article data-category="ai-ict" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="course-card krec-glass rounded-xl p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+          <div class="flex flex-col gap-gutter-md">
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <div class="w-11 h-11 rounded-md bg-ice-blue flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-lg text-primary" aria-hidden="true">code</span>
+              </div>
+              <span class="krec-glass-badge px-gutter-sm py-gutter-xs rounded-full font-label text-label-sm text-primary" data-design-text-token="label-sm">Project Based</span>
+            </header>
+            <div>
+              <h2 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Full-Stack Web &amp; Block Chain</h2>
+              <p class="font-body text-body-md text-on-surface-variant mt-gutter-xs" data-design-text-token="body-md">
+                Modern TypeScript, React, backend APIs, and cloud deployment workflows aligned with Korean tech company engineering standards.
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-gutter-md font-mono text-mono-md text-on-surface-variant tabular-nums">
+              <span data-design-text-token="mono-md">14 Weeks</span>
+              <span aria-hidden="true">·</span>
+              <span data-design-text-token="mono-md">Hybrid Lab</span>
+            </div>
+          </div>
+          <footer class="flex items-center justify-between gap-gutter-md pt-gutter-sm border-t border-outline-variant">
+            <a href="#enroll" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-primary hover:text-royal-blue">
+              <span data-design-text-token="label-lg">Enroll Online</span>
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">arrow_forward</span>
+            </a>
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Portfolio Included</span>
+          </footer>
+        </article>
+
+        <!-- Course 4 -->
+        <article data-category="career" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="course-card krec-glass rounded-xl p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+          <div class="flex flex-col gap-gutter-md">
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <div class="w-11 h-11 rounded-md bg-ice-blue flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-lg text-primary" aria-hidden="true">work_outline</span>
+              </div>
+              <span class="krec-glass-badge px-gutter-sm py-gutter-xs rounded-full font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Industry Linked</span>
+            </header>
+            <div>
+              <h2 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Core Skill &amp; Earning Incubation</h2>
+              <p class="font-body text-body-md text-on-surface-variant mt-gutter-xs" data-design-text-token="body-md">
+                Practical UI/UX design, data analytics, and global freelancing preparation so students build income while studying.
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-gutter-md font-mono text-mono-md text-on-surface-variant tabular-nums">
+              <span data-design-text-token="mono-md">12 Weeks</span>
+              <span aria-hidden="true">·</span>
+              <span data-design-text-token="mono-md">Live Mentorship</span>
+            </div>
+          </div>
+          <footer class="flex items-center justify-between gap-gutter-md pt-gutter-sm border-t border-outline-variant">
+            <a href="#enroll" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-primary hover:text-royal-blue">
+              <span data-design-text-token="label-lg">Enroll Online</span>
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">arrow_forward</span>
+            </a>
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Career Track</span>
+          </footer>
+        </article>
+
+        <!-- Course 5 -->
+        <article data-category="ai-ict" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="course-card krec-glass rounded-xl p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+          <div class="flex flex-col gap-gutter-md">
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <div class="w-11 h-11 rounded-md bg-ice-blue flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-lg text-primary" aria-hidden="true">rocket_launch</span>
+              </div>
+              <span class="krec-glass-badge px-gutter-sm py-gutter-xs rounded-full font-label text-label-sm text-primary" data-design-text-token="label-sm">School Level</span>
+            </header>
+            <div>
+              <h2 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">School-to-Global Young Innovators</h2>
+              <p class="font-body text-body-md text-on-surface-variant mt-gutter-xs" data-design-text-token="body-md">
+                Early ICT literacy, logical problem-solving, and AI tool fluency for high school students aiming for international STEM degrees.
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-gutter-md font-mono text-mono-md text-on-surface-variant tabular-nums">
+              <span data-design-text-token="mono-md">10 Weeks</span>
+              <span aria-hidden="true">·</span>
+              <span data-design-text-token="mono-md">Weekend Cohort</span>
+            </div>
+          </div>
+          <footer class="flex items-center justify-between gap-gutter-md pt-gutter-sm border-t border-outline-variant">
+            <a href="#enroll" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-primary hover:text-royal-blue">
+              <span data-design-text-token="label-lg">Enroll Online</span>
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">arrow_forward</span>
+            </a>
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Grades 8–12</span>
+          </footer>
+        </article>
+
+        <!-- Course 6 -->
+        
+      </section>
+
+      <!-- Bottom Counseling Banner -->
+      <section aria-label="Counseling Callout" class="krec-glass rounded-xl p-gutter-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Need help choosing your AI or Korean Study track?</h2>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+            Speak directly with a KREC academic counselor in Mirpur 10 or via WhatsApp on 01330009565.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-gutter-md shrink-0">
+          <a href="../about-us/AboutUs.html#contact" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-primary text-on-primary font-label text-label-lg shadow-sm hover:bg-royal-blue transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Book Free Counseling</span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer (Identical Shell) -->
+    <footer class="relative z-10 w-full max-w-7xl mx-auto px-page-margin pb-gutter-lg">
+      <div class="krec-glass rounded-xl px-gutter-lg py-gutter-md flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDa8G0ploSKDVWxafxKHr8zXkil7ZaavT8fF1meAoJ7zVoI1W_RQoB44o08ccCIszEveHfmcShMMY1arbAxw-gYLtToigfCWwZ_icYRyBsu1vJBE0BUBjBzpTmyUalmUqXJ3F3ytfHuxr-nI-BcxbeYyR5DuoNiC_PpABEFCygIw8NsKphaaXcc2itaYWMf1xa29rzksknLOP_wCZ0NAobtrifwDmy-5SyOVDLMRUS6yClwe6Og4n9zIDI" alt="KREC" class="w-8 h-8 rounded-full object-cover border border-outline-variant">
+          <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Korea Residency and Education Center (KREC)</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-gutter-lg text-on-surface-variant">
+          <span class="font-mono text-mono-md text-primary tabular-nums" data-design-text-token="mono-md">Hotline &amp; WhatsApp: 01330009565</span>
+          <span class="font-body text-body-md" data-design-text-token="body-md">247 Senpara Parbata (Adarsha School Gate No.2), Mirpur 10, Dhaka 1216</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const buttons = document.querySelectorAll('.filter-btn');
+      const cards = document.querySelectorAll('.course-card');
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const filter = btn.getAttribute('data-filter');
+          buttons.forEach((b) => {
+            b.classList.remove('bg-primary', 'text-on-primary');
+            b.classList.add('krec-glass-pill', 'text-on-surface');
+          });
+          btn.classList.add('bg-primary', 'text-on-primary');
+          btn.classList.remove('krec-glass-pill', 'text-on-surface');
+          cards.forEach((card) => {
+            const cat = card.getAttribute('data-category');
+            if (filter === 'all' || cat === filter) {
+              card.removeAttribute('hidden');
+            } else {
+              card.setAttribute('hidden', '');
+            }
+          });
+        });
+      });
+    })();
+  </script>
+
+
+<iframe data-snapdom-internal aria-hidden="true" style="position: absolute; left: -9999px; top: 0px; width: 0px; height: 0px; border: 0px; visibility: hidden; pointer-events: none;"></iframe></body></html>

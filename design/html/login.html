@@ -1,0 +1,376 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KREC — Student Login, Phone Registration &amp; Purchase</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0A58CA',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#D9E2FF',
+        'on-primary-container': '#001945',
+        'royal-blue': '#1D4ED8',
+        'on-royal-blue': '#FFFFFF',
+        'sky-cyan': '#0EA5E9',
+        'on-sky-cyan': '#0F172A',
+        'ice-blue': '#E0F2FE',
+        'sky-mist': '#BAE6FD',
+        'surface': '#FFFFFF',
+        'surface-soft': '#F8FAFC',
+        'surface-frosted': '#F1F5F9',
+        'on-surface': '#0F172A',
+        'on-surface-variant': '#1E293B',
+        'muted': '#565E74',
+        'outline': '#CBD5E1',
+        'outline-variant': '#E2E8F0',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Afacad Flux"', 'sans-serif'],
+        'headline': ['"Afacad Flux"', 'sans-serif'],
+        'title': ['"Afacad Flux"', 'sans-serif'],
+        'body': ['"Radio Canada Big"', 'sans-serif'],
+        'label': ['"Radio Canada Big"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '280ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@400..700&amp;family=Radio+Canada+Big:wght@400..700&amp;family=Red+Hat+Mono:wght@400..600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .krec-canvas-bg {
+      background-color: #FFFFFF;
+      background-image:
+        radial-gradient(ellipse 75% 50% at 15% 18%, rgba(224, 242, 254, 0.95) 0%, transparent 65%),
+        radial-gradient(ellipse 65% 55% at 88% 72%, rgba(186, 230, 253, 0.85) 0%, transparent 60%),
+        radial-gradient(ellipse 80% 40% at 50% 92%, rgba(224, 242, 254, 0.75) 0%, transparent 65%);
+    }
+    .krec-glass {
+      background: rgba(255, 255, 255, 0.48);
+      backdrop-filter: blur(36px) saturate(150%);
+      -webkit-backdrop-filter: blur(36px) saturate(150%);
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 16px 40px -8px rgba(15, 23, 42, 0.14), inset 0 1.5px 0 rgba(255, 255, 255, 0.95);
+    }
+    .krec-glass-card {
+      background-color: rgba(255, 255, 255, 0.48);
+      background-image: linear-gradient(155deg, rgba(255, 255, 255, 0.25) 0%, rgba(241, 245, 249, 0.15) 100%);
+      backdrop-filter: blur(36px) saturate(160%);
+      -webkit-backdrop-filter: blur(36px) saturate(160%);
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 18px 44px -10px rgba(15, 23, 42, 0.14), inset 0 1.5px 0 rgba(255, 255, 255, 0.95);
+    }
+    .krec-glass-pill {
+      background: rgba(241, 245, 249, 0.35);
+      backdrop-filter: blur(36px) saturate(150%);
+      -webkit-backdrop-filter: blur(36px) saturate(150%);
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 12px 28px -6px rgba(15, 23, 42, 0.12), inset 0 1.5px 0 rgba(255, 255, 255, 0.95);
+    }
+    .krec-glass-badge {
+      background: rgba(255, 255, 255, 0.58);
+      backdrop-filter: blur(36px);
+      -webkit-backdrop-filter: blur(36px);
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 6px 16px -4px rgba(15, 23, 42, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+    .krec-btn-primary {
+      box-shadow: 0 10px 24px -6px rgba(10, 88, 202, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] krec-canvas-bg relative overflow-x-hidden flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Focused Auth Header -->
+    <header class="relative z-20 w-full max-w-7xl mx-auto px-page-margin pt-gutter-lg flex items-center justify-between gap-gutter-md">
+      <a href="../home-page/HomePage.html" class="krec-glass rounded-full px-gutter-md py-gutter-xs flex items-center gap-gutter-sm">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrDa8G0ploSKDVWxafxKHr8zXkil7ZaavT8fF1meAoJ7zVoI1W_RQoB44o08ccCIszEveHfmcShMMY1arbAxw-gYLtToigfCWwZ_icYRyBsu1vJBE0BUBjBzpTmyUalmUqXJ3F3ytfHuxr-nI-BcxbeYyR5DuoNiC_PpABEFCygIw8NsKphaaXcc2itaYWMf1xa29rzksknLOP_wCZ0NAobtrifwDmy-5SyOVDLMRUS6yClwe6Og4n9zIDI" alt="KREC Official Logo" class="w-9 h-9 rounded-full object-cover border border-outline-variant">
+        <div class="flex flex-col">
+          <span class="font-headline text-title-md text-on-surface leading-none" data-design-text-token="title-md">KREC</span>
+          <span class="font-label text-label-sm text-on-surface-variant leading-none" data-design-text-token="label-sm">Student Access</span>
+        </div>
+      </a>
+
+      <a href="../our-courses/OurCourses.html" class="krec-glass-pill inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full font-label text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-body-lg" aria-hidden="true">arrow_back</span>
+        <span data-design-text-token="label-lg">Back to Courses</span>
+      </a>
+    </header>
+
+    <!-- Main Two-Column Auth + Mobile Banking Checkout -->
+    <main class="relative z-10 flex-1 w-full max-w-7xl mx-auto px-page-margin py-gutter-xl flex items-center">
+      <div class="w-full grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+
+        <!-- Left: Student Login / Phone Number Registration (7 cols) -->
+        <section aria-label="Student Login and Phone Registration" class="lg:col-span-7 krec-glass-card rounded-xl p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-md">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+              <div>
+                <span class="krec-glass-badge inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full text-primary font-label text-label-sm" data-design-text-token="label-sm">
+                  <span class="material-symbols-outlined text-body-md text-sky-cyan" aria-hidden="true">phone_iphone</span>
+                  PHONE VERIFIED ACCESS
+                </span>
+                <h1 class="font-display text-headline-lg text-on-surface mt-gutter-sm" data-design-text-token="headline-lg">Student Account &amp; Enrollment</h1>
+              </div>
+
+              <!-- Mode Switcher -->
+              <div role="tablist" aria-label="Authentication Mode" class="krec-glass-pill p-gutter-xs rounded-full inline-flex items-center gap-gutter-xs">
+                <button type="button" id="tab-login" role="tab" aria-selected="true" class="auth-tab krec-btn-primary px-gutter-md py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg">Student Login</span>
+                </button>
+                <button type="button" id="tab-register" role="tab" aria-selected="false" class="auth-tab px-gutter-md py-gutter-xs rounded-full text-on-surface font-label text-label-lg hover:bg-surface transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg">Register with Phone</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Panel 1: Student Login -->
+            <form id="panel-login" class="flex flex-col gap-gutter-md pt-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="login-phone" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Phone Number</label>
+                <div class="krec-glass-pill rounded-lg px-gutter-md py-gutter-sm flex items-center gap-gutter-sm focus-within:ring-2 focus-within:ring-primary">
+                  <span class="font-mono text-mono-md text-primary" data-design-text-token="mono-md">+880</span>
+                  <input id="login-phone" type="tel" placeholder="1330-009565" class="w-full bg-transparent border-0 p-0 font-body text-body-lg text-on-surface placeholder:text-muted focus:ring-0">
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="login-pass" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Password or 6-Digit OTP</label>
+                <div class="krec-glass-pill rounded-lg px-gutter-md py-gutter-sm flex items-center gap-gutter-sm focus-within:ring-2 focus-within:ring-primary">
+                  <span class="material-symbols-outlined text-body-lg text-on-surface-variant" aria-hidden="true">lock</span>
+                  <input id="login-pass" type="password" placeholder="Enter your password or SMS OTP" class="w-full bg-transparent border-0 p-0 font-body text-body-lg text-on-surface placeholder:text-muted focus:ring-0">
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm pt-gutter-xs">
+                <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Not registered yet? Switch to <strong class="text-primary">Register with Phone</strong>.</span>
+                <a href="../student-portal/StudentPortal.html" class="krec-btn-primary inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-primary text-on-primary font-label text-label-lg hover:bg-royal-blue transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg">Login to Student Portal</span>
+                  <span class="material-symbols-outlined text-body-lg" aria-hidden="true">arrow_forward</span>
+                </a>
+              </div>
+            </form>
+
+            <!-- Panel 2: Phone Registration -->
+            <form id="panel-register" hidden class="flex flex-col gap-gutter-md pt-gutter-sm">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="reg-name" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Full Name</label>
+                  <div class="krec-glass-pill rounded-lg px-gutter-md py-gutter-sm focus-within:ring-2 focus-within:ring-primary">
+                    <input id="reg-name" type="text" placeholder="Tasnim Ahmed" class="w-full bg-transparent border-0 p-0 font-body text-body-lg text-on-surface placeholder:text-muted focus:ring-0">
+                  </div>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="reg-track" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Target Program</label>
+                  <div class="krec-glass-pill rounded-lg px-gutter-md py-gutter-sm focus-within:ring-2 focus-within:ring-primary">
+                    <select id="reg-track" class="w-full bg-transparent border-0 p-0 font-body text-body-lg text-on-surface focus:ring-0">
+                      <option>ICT Learning With AI Mentor</option>
+                      <option>Full-Stack Web &amp; Block Chain</option>
+                      <option>AI Powered Skills Development</option>
+                      <option>School-to-Global Young Innovators</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="reg-phone" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Mobile Number (OTP Verification)</label>
+                <div class="flex items-center gap-gutter-sm">
+                  <div class="krec-glass-pill flex-1 rounded-lg px-gutter-md py-gutter-sm flex items-center gap-gutter-sm focus-within:ring-2 focus-within:ring-primary">
+                    <span class="font-mono text-mono-md text-primary" data-design-text-token="mono-md">+880</span>
+                    <input id="reg-phone" type="tel" placeholder="17XX-XXXXXX" class="w-full bg-transparent border-0 p-0 font-body text-body-lg text-on-surface placeholder:text-muted focus:ring-0">
+                  </div>
+                  <button type="button" class="krec-glass px-gutter-md py-gutter-sm rounded-lg font-label text-label-lg text-primary hover:bg-surface transition-colors duration-state-change">
+                    <span data-design-text-token="label-lg">Send OTP</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="reg-otp" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">6-Digit SMS Verification Code</label>
+                <div class="krec-glass-pill rounded-lg px-gutter-md py-gutter-sm focus-within:ring-2 focus-within:ring-primary">
+                  <input id="reg-otp" type="text" placeholder="Enter 6-digit OTP" class="w-full bg-transparent border-0 p-0 font-mono text-mono-md text-on-surface placeholder:text-muted focus:ring-0">
+                </div>
+              </div>
+
+              <div class="flex justify-end pt-gutter-xs">
+                <a href="../student-portal/StudentPortal.html" class="krec-btn-primary inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-primary text-on-primary font-label text-label-lg hover:bg-royal-blue transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg">Verify Phone &amp; Continue</span>
+                  <span class="material-symbols-outlined text-body-lg" aria-hidden="true">arrow_forward</span>
+                </a>
+              </div>
+            </form>
+          </div>
+
+          <div class="pt-gutter-md border-t border-outline-variant flex items-center justify-between gap-gutter-md">
+            <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Need registration support?</span>
+            <span class="font-mono text-mono-md text-primary tabular-nums" data-design-text-token="mono-md">WhatsApp: 01330009565</span>
+          </div>
+        </section>
+
+        <!-- Right: Mobile Banking Course Purchase (5 cols) -->
+        <aside aria-label="Mobile Banking Course Purchase" class="lg:col-span-5 krec-glass-card rounded-xl p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Mobile Banking Checkout</h2>
+              <span class="material-symbols-outlined text-title-lg text-primary" aria-hidden="true">payments</span>
+            </div>
+
+            <!-- Selected Course Summary -->
+            <div class="krec-glass-pill rounded-lg p-gutter-md flex items-center justify-between gap-gutter-md">
+              <div>
+                <span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">SELECTED COURSE</span>
+                <p class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">ICT Learning With AI Mentor</p>
+              </div>
+              <span class="font-headline text-title-lg text-primary tabular-nums" data-design-text-token="title-lg">৳18,500</span>
+            </div>
+
+            <!-- Banking Provider Pills -->
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Choose Wallet</span>
+              <div class="grid grid-cols-3 gap-gutter-sm">
+                <button type="button" data-wallet="bKash" class="wallet-btn krec-btn-primary px-gutter-sm py-gutter-sm rounded-lg bg-primary text-on-primary font-label text-label-lg">
+                  <span data-design-text-token="label-lg">bKash</span>
+                </button>
+                <button type="button" data-wallet="Nagad" class="wallet-btn krec-glass-pill px-gutter-sm py-gutter-sm rounded-lg text-on-surface font-label text-label-lg hover:bg-surface">
+                  <span data-design-text-token="label-lg">Nagad</span>
+                </button>
+                <button type="button" data-wallet="Rocket" class="wallet-btn krec-glass-pill px-gutter-sm py-gutter-sm rounded-lg text-on-surface font-label text-label-lg hover:bg-surface">
+                  <span data-design-text-token="label-lg">Rocket</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Sender Number & TrxID -->
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="pay-number" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Sender <span id="wallet-name">bKash</span> Number</label>
+                <div class="krec-glass-pill rounded-lg px-gutter-md py-gutter-sm focus-within:ring-2 focus-within:ring-primary">
+                  <input id="pay-number" type="tel" placeholder="017XX-XXXXXX" class="w-full bg-transparent border-0 p-0 font-mono text-mono-md text-on-surface placeholder:text-muted focus:ring-0">
+                </div>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="pay-trx" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Transaction ID (TrxID)</label>
+                <div class="krec-glass-pill rounded-lg px-gutter-md py-gutter-sm focus-within:ring-2 focus-within:ring-primary">
+                  <input id="pay-trx" type="text" placeholder="e.g. BKA94X21K8" class="w-full bg-transparent border-0 p-0 font-mono text-mono-md text-on-surface placeholder:text-muted focus:ring-0">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <a href="../student-portal/StudentPortal.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="krec-btn-primary w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-primary text-on-primary font-label text-label-lg hover:bg-royal-blue transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">verified</span>
+            <span data-design-text-token="label-lg">Confirm Purchase &amp; Enter Portal</span>
+          </a>
+        </aside>
+
+      </div>
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      const tabLogin = document.getElementById('tab-login');
+      const tabRegister = document.getElementById('tab-register');
+      const panelLogin = document.getElementById('panel-login');
+      const panelRegister = document.getElementById('panel-register');
+
+      function setMode(mode) {
+        if (mode === 'login') {
+          panelLogin.removeAttribute('hidden');
+          panelRegister.setAttribute('hidden', '');
+          tabLogin.classList.add('bg-primary', 'text-on-primary', 'krec-btn-primary');
+          tabRegister.classList.remove('bg-primary', 'text-on-primary', 'krec-btn-primary');
+        } else {
+          panelRegister.removeAttribute('hidden');
+          panelLogin.setAttribute('hidden', '');
+          tabRegister.classList.add('bg-primary', 'text-on-primary', 'krec-btn-primary');
+          tabLogin.classList.remove('bg-primary', 'text-on-primary', 'krec-btn-primary');
+        }
+      }
+      tabLogin.addEventListener('click', () => setMode('login'));
+      tabRegister.addEventListener('click', () => setMode('register'));
+
+      const wallets = document.querySelectorAll('.wallet-btn');
+      const walletName = document.getElementById('wallet-name');
+      wallets.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          wallets.forEach((b) => {
+            b.classList.remove('bg-primary', 'text-on-primary', 'krec-btn-primary');
+            b.classList.add('krec-glass-pill', 'text-on-surface');
+          });
+          btn.classList.add('bg-primary', 'text-on-primary', 'krec-btn-primary');
+          btn.classList.remove('krec-glass-pill', 'text-on-surface');
+          if (walletName) walletName.textContent = btn.getAttribute('data-wallet');
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
